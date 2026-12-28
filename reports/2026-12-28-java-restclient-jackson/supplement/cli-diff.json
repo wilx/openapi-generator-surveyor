@@ -1,0 +1,3676 @@
+{
+  "baseline" : {
+    "schema" : 1,
+    "build" : {
+      "id" : "release",
+      "runner" : "cli",
+      "version" : "7.29.0",
+      "jar" : null,
+      "repository" : null,
+      "revision" : null
+    },
+    "artifacts" : {
+      "cli.jar" : "e4eec5f1bb97f11f625822089f2cfe03fe3d8ac7e1fd7af23921bc39cc502139"
+    },
+    "sourceRevision" : "f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49",
+    "catalog" : "3f995116539f6b12ea29a2e2cacec75683dff12b955304ac6f28d045405a2213",
+    "tools" : "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)\nJava version: 17.0.20.1, vendor: Eclipse Adoptium",
+    "environment" : "maven@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584",
+    "heap" : "-Xmx16g",
+    "generators" : 2,
+    "compilers" : 2,
+    "profiles" : {
+      "restclient-jackson" : "verified"
+    },
+    "available" : {
+      "clients" : [ "ada", "android", "apex", "bash", "c", "clojure", "cpp-boost-beast-client", "cpp-oatpp-client", "cpp-qt-client", "cpp-restsdk", "cpp-tiny", "cpp-tizen", "cpp-ue4", "crystal", "csharp", "dart", "dart-dio", "eiffel", "elixir", "elm", "erlang-client", "erlang-proper", "gdscript", "go", "groovy", "haskell-http-client", "java", "java-helidon-client", "java-micronaut-client", "javascript", "javascript-apollo-deprecated", "javascript-closure-angular", "javascript-flowtyped", "jaxrs-cxf-client", "jetbrains-http-client", "jmeter", "julia-client", "k6", "kotlin", "lua", "n4js", "n8n", "nim", "objc", "ocaml", "perl", "php", "php-dt", "php-nextgen", "powershell", "python", "python-pydantic-v1", "r", "ruby", "ruby-nextgen", "rust", "scala-akka", "scala-gatling", "scala-http4s", "scala-pekko", "scala-sttp", "scala-sttp4", "scala-sttp4-jsoniter", "scalaz", "swift-combine", "swift5", "swift6", "terraform-provider", "typescript", "typescript-angular", "typescript-aurelia", "typescript-axios", "typescript-fetch", "typescript-inversify", "typescript-jquery", "typescript-nestjs", "typescript-node", "typescript-playwright", "typescript-redux-query", "typescript-rxjs", "xojo-client", "zapier" ],
+      "java.keys" : [ "additionalEnumTypeAnnotations", "additionalItemsAnnotations", "additionalModelTypeAnnotations", "additionalOneOfTypeAnnotations", "allowUnicodeIdentifiers", "annotationLibrary", "apiPackage", "artifactDescription", "artifactId", "artifactUrl", "artifactVersion", "asyncNative", "bigDecimalAsString", "booleanGetterPrefix", "camelCaseDollarSign", "caseInsensitiveResponseHeaders", "configKey", "configKeyFromClassName", "containerDefaultToNull", "dateLibrary", "defaultToEmptyContainer", "developerEmail", "developerName", "developerOrganization", "developerOrganizationUrl", "disableDiscriminatorJsonIgnoreProperties", "disableHtmlEscaping", "disallowAdditionalPropertiesIfNotPresent", "discriminatorCaseSensitive", "documentationProvider", "dynamicOperations", "ensureUniqueParams", "enumPropertyNaming", "enumUnknownDefaultCase", "errorObjectType", "failOnUnknownProperties", "generateBuilders", "generateClientAsBean", "generateConstructorWithAllArgs", "generateInsecureTlsHook", "gradleProperties", "groupId", "hideGenerationTimestamp", "ignoreAnyOfInEnum", "implicitHeaders", "implicitHeadersRegex", "invokerPackage", "legacyDiscriminatorBehavior", "library", "licenseName", "licenseUrl", "microprofileFramework", "microprofileGlobalExceptionMapper", "microprofileMutiny", "microprofileRegisterExceptionMapper", "microprofileRestClientVersion", "modelPackage", "openApiNullable", "parcelableModel", "parentArtifactId", "parentGroupId", "parentVersion", "performBeanValidation", "prependFormOrBodyParameters", "scmConnection", "scmDeveloperConnection", "scmUrl", "serializableModel", "serializationLibrary", "snapshotVersion", "sortModelPropertiesByRequiredFlag", "sortParamsByRequiredFlag", "sourceFolder", "supportStreaming", "supportUrlQuery", "supportVertxFuture", "testOutput", "typeInfoDefaultImpls", "useAbstractionForFiles", "useBeanValidation", "useDeductionForOneOfInterfaces", "useEnumCaseInsensitive", "useGzipFeature", "useJackson3", "useJakartaEe", "useJspecify", "useOneOfDiscriminatorLookup", "useOneOfInterfaces", "usePlayWS", "useRecords", "useReflectionEqualsHashCode", "useRuntimeException", "useRxJava2", "useRxJava3", "useSealedOneOfInterfaces", "useSingleRequestParameter", "useSpringBoot4", "useUnaryInterceptor", "useVertx5", "webclientBlockingOperations", "withAWSV4Signature", "withXml" ],
+      "java.library" : [ "jersey2", "jersey3", "feign", "feign-hc5", "okhttp-gson", "okhttp", "retrofit2", "resttemplate", "webclient", "restclient", "resteasy", "vertx", "google-api-client", "rest-assured", "native", "microprofile", "apache-httpclient" ],
+      "java.serializationLibrary" : [ "jsonb", "jackson", "gson" ]
+    },
+    "generatorVersion" : "openapi-generator-cli 7.29.0\n  commit : c1956cf\n  built  : -999999999-01-01T00:00:00+18:00\n  source : https://github.com/openapitools/openapi-generator\n  docs   : https://openapi-generator.tech/"
+  },
+  "candidate" : {
+    "schema" : 1,
+    "build" : {
+      "id" : "local",
+      "runner" : "cli",
+      "version" : "7.30.0-SNAPSHOT",
+      "jar" : null,
+      "repository" : null,
+      "revision" : "8cb07af927c214cc8499296338e5a503f411130e"
+    },
+    "artifacts" : {
+      "cli.jar" : "dfd67d143abd9a7c64615bc09d8b91cd72c126eaff89d2da56cd03f0b4f4437f"
+    },
+    "sourceRevision" : "f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49",
+    "catalog" : "3f995116539f6b12ea29a2e2cacec75683dff12b955304ac6f28d045405a2213",
+    "tools" : "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)\nJava version: 17.0.20.1, vendor: Eclipse Adoptium",
+    "environment" : "maven@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584",
+    "heap" : "-Xmx16g",
+    "generators" : 2,
+    "compilers" : 2,
+    "profiles" : {
+      "restclient-jackson" : "verified"
+    },
+    "available" : {
+      "clients" : [ "ada", "android", "apex", "bash", "c", "clojure", "cpp-boost-beast-client", "cpp-oatpp-client", "cpp-qt-client", "cpp-restsdk", "cpp-tiny", "cpp-tizen", "cpp-ue4", "crystal", "csharp", "dart", "dart-dio", "eiffel", "elixir", "elm", "erlang-client", "erlang-proper", "gdscript", "go", "groovy", "haskell-http-client", "java", "java-helidon-client", "java-micronaut-client", "javascript", "javascript-apollo-deprecated", "javascript-closure-angular", "javascript-flowtyped", "jaxrs-cxf-client", "jetbrains-http-client", "jmeter", "julia-client", "k6", "kotlin", "lua", "n4js", "n8n", "nim", "objc", "ocaml", "perl", "php", "php-dt", "php-nextgen", "powershell", "python", "python-pydantic-v1", "r", "ruby", "ruby-nextgen", "rust", "scala-akka", "scala-gatling", "scala-http4s", "scala-pekko", "scala-sttp", "scala-sttp4", "scala-sttp4-jsoniter", "scalaz", "swift-combine", "swift5", "swift6", "terraform-provider", "typescript", "typescript-angular", "typescript-aurelia", "typescript-axios", "typescript-fetch", "typescript-inversify", "typescript-jquery", "typescript-nestjs", "typescript-node", "typescript-playwright", "typescript-redux-query", "typescript-rxjs", "xojo-client", "zapier" ],
+      "java.keys" : [ "additionalEnumTypeAnnotations", "additionalItemsAnnotations", "additionalModelTypeAnnotations", "additionalOneOfTypeAnnotations", "allowUnicodeIdentifiers", "annotationLibrary", "apiPackage", "artifactDescription", "artifactId", "artifactUrl", "artifactVersion", "asyncNative", "bigDecimalAsString", "booleanGetterPrefix", "camelCaseDollarSign", "caseInsensitiveResponseHeaders", "configKey", "configKeyFromClassName", "containerDefaultToNull", "dateLibrary", "defaultToEmptyContainer", "developerEmail", "developerName", "developerOrganization", "developerOrganizationUrl", "disableDiscriminatorJsonIgnoreProperties", "disableHtmlEscaping", "disallowAdditionalPropertiesIfNotPresent", "discriminatorCaseSensitive", "documentationProvider", "dynamicOperations", "ensureUniqueParams", "enumPropertyNaming", "enumUnknownDefaultCase", "errorObjectType", "failOnUnknownProperties", "generateBuilders", "generateClientAsBean", "generateConstructorWithAllArgs", "generateInsecureTlsHook", "gradleProperties", "groupId", "hideGenerationTimestamp", "ignoreAnyOfInEnum", "implicitHeaders", "implicitHeadersRegex", "invokerPackage", "legacyDiscriminatorBehavior", "library", "licenseName", "licenseUrl", "microprofileFramework", "microprofileGlobalExceptionMapper", "microprofileMutiny", "microprofileRegisterExceptionMapper", "microprofileRestClientVersion", "modelPackage", "openApiNullable", "parcelableModel", "parentArtifactId", "parentGroupId", "parentVersion", "performBeanValidation", "prependFormOrBodyParameters", "scmConnection", "scmDeveloperConnection", "scmUrl", "serializableModel", "serializationLibrary", "snapshotVersion", "sortModelPropertiesByRequiredFlag", "sortParamsByRequiredFlag", "sourceFolder", "supportStreaming", "supportUrlQuery", "supportVertxFuture", "testOutput", "typeInfoDefaultImpls", "useAbstractionForFiles", "useBeanValidation", "useDeductionForOneOfInterfaces", "useEnumCaseInsensitive", "useGzipFeature", "useJackson3", "useJakartaEe", "useJspecify", "useOneOfDiscriminatorLookup", "useOneOfInterfaces", "usePlayWS", "useRecords", "useReflectionEqualsHashCode", "useRuntimeException", "useRxJava2", "useRxJava3", "useSealedOneOfInterfaces", "useSingleRequestParameter", "useSpringBoot4", "useUnaryInterceptor", "useVertx5", "webclientBlockingOperations", "withAWSV4Signature", "withXml" ],
+      "java.library" : [ "jersey2", "jersey3", "feign", "feign-hc5", "okhttp-gson", "okhttp", "retrofit2", "resttemplate", "webclient", "restclient", "resteasy", "vertx", "google-api-client", "rest-assured", "native", "microprofile", "apache-httpclient" ],
+      "java.serializationLibrary" : [ "jsonb", "jackson", "gson" ]
+    },
+    "generatorVersion" : "openapi-generator-cli 7.30.0-SNAPSHOT\n  commit : unknown\n  built  : -999999999-01-01T00:00:00+18:00\n  source : https://github.com/openapitools/openapi-generator\n  docs   : https://openapi-generator.tech/"
+  },
+  "cases" : [ {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2016-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2017-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2017-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2017-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2017-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2017-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2018-01-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2018-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2018-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2018-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2018-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 1
+    }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCircuit/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 1
+    }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCrossConnection/2018-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCrossConnection/2018-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCrossConnection/2018-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCrossConnection/2018-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCrossConnection/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCrossConnection/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCrossConnection/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCrossConnection/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 1
+    }
+  }, {
+    "api" : "APIs/azure.com/network-expressRouteCrossConnection/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 1
+    }
+  }, {
+    "api" : "APIs/azure.com/network-interfaceEndpoint/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-interfaceEndpoint/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-interfaceEndpoint/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-interfaceEndpoint/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-interfaceEndpoint/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2015-06-15/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 5
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2016-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2016-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2017-03-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2017-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2017-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2017-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2017-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2017-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2018-01-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2018-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2018-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2018-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2018-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 12
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 12
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 12
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 12
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 12
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2019-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2019-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2019-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-loadBalancer/2019-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkInterface/2015-06-15/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 4
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkInterface/2016-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkInterface/2016-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkInterface/2017-03-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkInterface/2017-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkInterface/2017-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkInterface/2017-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkInterface/2017-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkInterface/2017-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkInterface/2018-01-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkProfile/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkProfile/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkProfile/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkProfile/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkProfile/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkProfile/2019-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkProfile/2019-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkProfile/2019-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkProfile/2019-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2015-06-15/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2016-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2016-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2017-03-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2017-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2017-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2017-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2017-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2017-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2018-01-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2018-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2018-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2018-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 9
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2018-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 10
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2019-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 16
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2019-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 16
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2019-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 16
+    }
+  }, {
+    "api" : "APIs/azure.com/network-networkSecurityGroup/2019-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 16
+    }
+  }, {
+    "api" : "APIs/azure.com/network-privateEndpoint/2019-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 16
+    }
+  }, {
+    "api" : "APIs/azure.com/network-privateEndpoint/2019-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 16
+    }
+  }, {
+    "api" : "APIs/azure.com/network-privateEndpoint/2019-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 16
+    }
+  }, {
+    "api" : "APIs/azure.com/network-privateEndpoint/2019-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 16
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2015-06-15/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 4
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2016-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2016-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2017-03-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2017-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2017-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2017-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2017-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2017-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2018-01-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2018-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2018-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2018-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2018-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 12
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 12
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 12
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 12
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 12
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2019-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2019-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2019-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-publicIpAddress/2019-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2016-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2017-03-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2017-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2017-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2017-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2017-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2017-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2018-01-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2018-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2018-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2018-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2018-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : { }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 1
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeFilter/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 1
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2015-06-15/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 5
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2016-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2016-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2017-03-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2017-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2017-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2017-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2017-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2017-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2018-01-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2018-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2018-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2018-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2018-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 8
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2019-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2019-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2019-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-routeTable/2019-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-serviceEndpointPolicy/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-serviceEndpointPolicy/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-serviceEndpointPolicy/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-serviceEndpointPolicy/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-serviceEndpointPolicy/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-serviceEndpointPolicy/2019-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-serviceEndpointPolicy/2019-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-serviceEndpointPolicy/2019-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-serviceEndpointPolicy/2019-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2015-06-15/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 4
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2016-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2016-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2017-03-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2017-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2017-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2017-09-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2017-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2017-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2018-01-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2018-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2018-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2018-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 6
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2018-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 7
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2019-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2019-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2019-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetwork/2019-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 13
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetworkTap/2018-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetworkTap/2018-10-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetworkTap/2018-11-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetworkTap/2018-12-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetworkTap/2019-02-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 14
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetworkTap/2019-04-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetworkTap/2019-06-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetworkTap/2019-07-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/azure.com/network-virtualNetworkTap/2019-08-01/swagger.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.c.examples.ExampleGenerator - Circular reference detected in allOf for $ref: SubResource. Skipping." : 15
+    }
+  }, {
+    "api" : "APIs/spotify.com/1.0.0/openapi.yaml [restclient-jackson]",
+    "attempt" : "default",
+    "change" : "unchanged",
+    "before" : "PASS",
+    "after" : "PASS",
+    "stagesBefore" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "stagesAfter" : {
+      "generation" : "PASS",
+      "compilation" : "PASS"
+    },
+    "diagnosticDeltas" : { },
+    "persistentDiagnostics" : {
+      "generation [main] WARN o.o.codegen.utils.DiscriminatorUtils - 'CurrentlyPlayingContextObject_item' defines discriminator 'type', but the referenced schema 'TrackObject' is incorrect. invalid optional definition of type, include it in required" : 1,
+      "generation [main] WARN o.o.codegen.utils.DiscriminatorUtils - 'PlaylistTrackObject_track' defines discriminator 'type', but the referenced schema 'TrackObject' is incorrect. invalid optional definition of type, include it in required" : 1,
+      "generation [main] WARN o.o.codegen.utils.DiscriminatorUtils - 'QueueObject_queue_inner' defines discriminator 'type', but the referenced schema 'TrackObject' is incorrect. invalid optional definition of type, include it in required" : 1,
+      "generation [main] WARN o.o.codegen.utils.DiscriminatorUtils - 'get_users_top_artists_and_tracks_200_response_allOf_items_inner' defines discriminator 'type', but the referenced schema 'ArtistObject' is incorrect. invalid optional definition of type, include it in required" : 1,
+      "generation [main] WARN o.o.codegen.utils.DiscriminatorUtils - 'get_users_top_artists_and_tracks_200_response_allOf_items_inner' defines discriminator 'type', but the referenced schema 'TrackObject' is incorrect. invalid optional definition of type, include it in required" : 1
+    }
+  } ],
+  "counts" : {
+    "default" : {
+      "unchanged" : 204
+    }
+  },
+  "newOptionsToReview" : { },
+  "sameToolsAndRunner" : true
+}

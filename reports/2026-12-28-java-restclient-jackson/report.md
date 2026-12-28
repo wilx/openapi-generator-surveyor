@@ -4,6 +4,8 @@
 
 [Per-definition CSV](cases.csv) · [Comparison with diagnostics](cli-diff.json) · [Counts](totals.json) · [Reproduction records](reproductions.json)
 
+The [supplemental survey](supplement/report.md) restored the missing references for all 204 blocked definitions. Both builds compiled all 204 clients on the first attempt. The results below cover the original directory snapshot.
+
 ## Generation and compilation
 
 We ran the survey on 28 December 2026. The [APIs.guru snapshot](https://github.com/APIs-guru/openapi-directory/tree/f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49) contains 4,138 definitions across all API versions, including 2,168 swagger.yaml files and 1,970 openapi.yaml files. Each column counts every definition once, including those blocked by missing references.
