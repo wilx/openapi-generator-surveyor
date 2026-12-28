@@ -1,0 +1,61 @@
+case_id,definition,pattern,attempt,step,change_kind,change,result,diagnostics,observation
+638e8104e3c1e1f84fb0,APIs/apideck.com/accounting/10.0.0/openapi.yaml,I2,default,1,Imports only,Add import for org.openapitools.client.model.PassThroughQuery,PASS,0,
+e33f9241569d47515566,APIs/apideck.com/ats/10.0.0/openapi.yaml,I2,default,1,Imports only,Add import for org.openapitools.client.model.PassThroughQuery,PASS,0,
+2d4af65dd69fb07dd696,APIs/apideck.com/crm/10.0.0/openapi.yaml,I2,default,1,Imports only,Add import for org.openapitools.client.model.PassThroughQuery,PASS,0,
+8578a1287189d51a04bb,APIs/apideck.com/ecommerce/10.0.0/openapi.yaml,I2,default,1,Imports only,Add import for org.openapitools.client.model.PassThroughQuery,PASS,0,
+c23706dbdd2da49570c3,APIs/apideck.com/file-storage/10.0.0/openapi.yaml,I2,default,1,Imports only,Add import for org.openapitools.client.model.PassThroughQuery,PASS,0,
+da0133397070690d3941,APIs/apideck.com/hris/10.0.0/openapi.yaml,I2,default,1,Imports only,Add import for org.openapitools.client.model.PassThroughQuery,PASS,0,
+d8fbccea2afb28398dd2,APIs/apideck.com/issue-tracking/10.0.0/openapi.yaml,I2,default,1,Imports only,Add import for org.openapitools.client.model.PassThroughQuery,PASS,0,
+21186897bf72953e0d5a,APIs/carbone.io/1.2.0/openapi.yaml,I1,default,1,Imports only,Remove unused imports of skipped form models,PASS,0,
+e66e931c2db02cc3e561,APIs/linqr.app/2.0/openapi.yaml,I1,default,1,Imports only,Remove unused imports of skipped form models,PASS,0,
+9a5a082b286867ea90f5,APIs/openbankingproject.ch/1.3.8_2020-12-14 - Swiss edition 1.3.8.1-CH/openapi.yaml,I1,default,1,Imports only,Remove unused imports of skipped form models,PASS,0,
+53b3fd570df66059830b,APIs/pdfbroker.io/v1/openapi.yaml,I1,default,1,Imports only,Remove unused imports of skipped form models,PASS,0,
+ccb8eaf9193af5c768ed,APIs/remove.bg/1.0.0/openapi.yaml,I1,default,1,Imports only,Remove unused imports of skipped form models,PASS,0,
+2364549a193801a109a6,APIs/sakari.io/1.0.1/openapi.yaml,I1,default,1,Imports only,Remove unused imports of skipped form models,PASS,0,
+fb039e24dcca1e5f2ce8,APIs/shutterstock.com/1.1.32/openapi.yaml,I1,default,1,Imports only,Remove unused imports of skipped form models,PASS,0,
+10cb700a341d06437505,APIs/velopayments.com/2.35.57/openapi.yaml,I1,default,1,Imports only,Remove unused imports of skipped form models,PASS,0,
+e5810c4082060b3ee3f5,APIs/cenit.io/v1/swagger.yaml,I3,default,1,Imports only,Import model.Schema in place of the Swagger annotation,PASS,0,
+f0c59ff6d0226ff1c465,APIs/googleapis.com/admin/directory_v1/openapi.yaml,I3,default,1,Imports only,Import model.Schema in place of the Swagger annotation,PASS,0,
+30dfe68074905a382531,APIs/googleapis.com/cloudsearch/v1/openapi.yaml,I3,default,1,Imports only,Import model.Schema in place of the Swagger annotation,PASS,0,
+f8ea56800abcc24a5109,APIs/googleapis.com/pubsub/v1/openapi.yaml,I3,default,1,Imports only,Import model.Schema in place of the Swagger annotation,PASS,0,
+f6d2d106ba3679b68df6,APIs/mozilla.com/kinto/1.22/openapi.yaml,I3,default,1,Imports only,Import model.Schema in place of the Swagger annotation,PASS,0,
+f6dae037270b584dc061,APIs/vtex.local/Profile-System/1.0/openapi.yaml,I3,default,1,Imports only,Import model.Schema in place of the Swagger annotation,PASS,0,
+558a7b441ce943cda69b,APIs/cpy.re/peertube/5.1.0/openapi.yaml,I6,default,1,Imports only,Add import for java.util.Set,COMPILER,4,Four formParams.addAll calls pass a Set where a List is required.
+3ff70fc584d33a8d7e3f,APIs/vtex.local/Giftcard-API/1.0/openapi.yaml,I6,default,1,Imports only,Add import for java.util.ArrayList,PASS,0,
+afa89153e819eea3acb7,APIs/appwrite.io/client/0.9.3/openapi.yaml,I4,default,1,Imports only,Remove unused java.util.Locale import,PASS,0,
+62a688e6aa37c7523f45,APIs/appwrite.io/server/0.9.3/openapi.yaml,I4,default,1,Imports only,Remove unused java.util.Locale import,PASS,0,
+8556c5a9eb27fad937f9,APIs/atlassian.com/jira/1001.0.0-SNAPSHOT/openapi.yaml,I4,default,1,Imports only,Remove unused java.util.Locale import,PASS,0,
+c5791944c3e217a951b3,APIs/vocadb.net/1.0/openapi.yaml,I4,default,1,Qualified names,Qualify model.MediaType in parameter declarations and drop its import,PASS,0,
+de189462f6770bacf187,APIs/googleapis.com/storage/v1/openapi.yaml,I5,default,1,Qualified names,Qualify java.util.Objects helper calls and drop the import in Objects.java,PASS,0,
+a35c8a724fe074e8982a,APIs/googleapis.com/storage/v1beta2/openapi.yaml,I5,default,1,Qualified names,Qualify java.util.Objects helper calls and drop the import in Objects.java,PASS,0,
+8bdcca3d4908f0f03ef8,APIs/ote-godaddy.com/domains/1.0.0/openapi.yaml,I5,retry,1,Qualified names,Qualify Jackson JsonProperty annotations and drop the import in JsonProperty.java,PASS,0,
+23f4a7c1c1b5b3f82828,APIs/azure.com/iotcentral/preview/swagger.yaml,I5,default,1,Qualified names,Qualify java.lang.Override annotations,PASS,0,
+0d231ab2f17dfa2cf6bd,APIs/azure.com/network-applicationGateway/2018-04-01/swagger.yaml,R1,default,1,Input variant,Inline 24 local parameter references for api-version and subscriptionId,COMPILER,100,Parameter errors gone. Missing models include Model0.
+e336de9fc3121153c105,APIs/azure.com/network-applicationGateway/2018-06-01/swagger.yaml,R1,default,1,Input variant,Inline 24 local parameter references for api-version and subscriptionId,COMPILER,100,Parameter errors gone. Missing models include Model0.
+95a7892c83bb94cdd00a,APIs/azure.com/network-applicationGateway/2018-07-01/swagger.yaml,R1,default,1,Input variant,Inline 24 local parameter references for api-version and subscriptionId,COMPILER,100,Parameter errors gone. Missing models include Model0.
+7f5d03e88f927606906c,APIs/azure.com/network-applicationGateway/2018-08-01/swagger.yaml,R1,default,1,Input variant,Inline 24 local parameter references for api-version and subscriptionId,COMPILER,100,"Parameter errors gone. Missing models include Items, PublicIPAddress, Subnet, Model0, NetworkSecurityGroup."
+d955e773023ef05de38b,APIs/azure.com/network-applicationGateway/2018-10-01/swagger.yaml,R1,default,1,Input variant,Inline 24 local parameter references for api-version and subscriptionId,COMPILER,100,Parameter errors gone. Missing models include Model0.
+cf3e7fea211839b649dc,APIs/azure.com/network-applicationGateway/2018-11-01/swagger.yaml,R1,default,1,Input variant,Inline 30 local parameter references for api-version and subscriptionId,COMPILER,100,Parameter errors gone. Missing models include Model0.
+18a00d827aba9bd58074,APIs/azure.com/network-applicationGateway/2018-12-01/swagger.yaml,R1,default,1,Input variant,Inline 30 local parameter references for api-version and subscriptionId,COMPILER,100,Parameter errors gone. Missing models include Model0.
+78dfac91f49d9cc3a892,APIs/azure.com/network-applicationGateway/2019-02-01/swagger.yaml,R1,default,1,Input variant,Inline 32 local parameter references for api-version and subscriptionId,COMPILER,100,"Parameter errors gone. Missing models include Items, PrivateIPAddressVersion, PrivateIPAllocationMethod, PublicIPAddress, Subnet, Model0."
+47116d23c4328644cfbe,APIs/azure.com/network-applicationGateway/2019-04-01/swagger.yaml,R1,default,1,Input variant,Inline 32 local parameter references for api-version and subscriptionId,COMPILER,100,"Parameter errors gone. Missing models include Items, PrivateIPAddressVersion, PrivateIPAllocationMethod, PublicIPAddress, Subnet, Model0."
+9f441f2eb054320e0a8b,APIs/azure.com/network-applicationGateway/2019-06-01/swagger.yaml,R1,default,1,Input variant,Inline 32 local parameter references for api-version and subscriptionId,COMPILER,100,"Parameter errors gone. Missing models include Items, PrivateIPAddressVersion, PrivateIPAllocationMethod, PublicIPAddress, Subnet, Model0."
+832a04e4751cadff6a09,APIs/azure.com/network-applicationGateway/2019-07-01/swagger.yaml,R1,default,1,Input variant,Inline 32 local parameter references for api-version and subscriptionId,COMPILER,100,"Parameter errors gone. Missing models include ProvisioningState, Items, PrivateIPAddressVersion, PrivateIPAllocationMethod, PublicIPAddress, Subnet, Model0."
+8d5484cadad349bfb0c3,APIs/azure.com/network-applicationGateway/2019-08-01/swagger.yaml,R1,default,1,Input variant,Inline 32 local parameter references for api-version and subscriptionId,COMPILER,100,"Parameter errors gone. Missing models include ProvisioningState, Items, PrivateIPAddressVersion, PrivateIPAllocationMethod, PublicIPAddress, Subnet, Model0."
+6d6e1bbf9512e5a5d43a,APIs/amazonaws.com/health/2016-08-04/openapi.yaml,N3,default,1,Input variant,Add SurveyAlt suffix to eventType and matching schema references,PASS,0,
+f420bf2e5ddc2c3d6919,APIs/amazonaws.com/sns/2010-03-31/openapi.yaml,N3,default,1,Input variant,Add SurveyAlt suffix to endpoint and matching schema references,PASS,0,
+6e743a5676c6db38df4c,APIs/bbc.com/1.0.0/openapi.yaml,N3,default,1,Input variant,Add SurveyAlt suffix to date_range and matching schema references,PASS,0,
+93d60af8ca369bba86d9,APIs/telnyx.com/2.0.0/openapi.yaml,N3,retry,1,Input variant,"Add SurveyAlt suffix to phone_number, validate_address, name and matching schema references",COMPILER,4,The three model-name collisions are gone. Four unused multipart imports remain.
+160eac0add21e7c8d29b,APIs/fec.gov/1.0/openapi.yaml,N2,default,1,Input variant,Quote 12 YAML keys named no,PASS,0,
+7f6509aaebb5641d5ad0,APIs/launchdarkly.com/5.3.0/swagger.yaml,N2,retry,1,Input variant,Quote 7 YAML keys named on,PASS,0,
+b29c091ffcf75131a3a7,APIs/theracingapi.com/1.0.0/openapi.yaml,N2,retry,1,Input variant,Quote 1 YAML key named off,PASS,0,
+602e43c1ee58b1a2a452,APIs/victorops.com/0.0.3/swagger.yaml,N2,default,1,Input variant,Quote 2 YAML keys named on or off,PASS,0,
+04322b86122f81dfeee0,APIs/codat.io/accounting/2.1.0/openapi.yaml,S1,retry,1,Input variant,Set 84 x-internal flags to false,PASS,0,
+56fb43a4019488a88eb2,APIs/codat.io/assess/1.0/openapi.yaml,S1,retry,1,Input variant,Set 15 x-internal flags to false,PASS,0,
+3c534b508c7d16cf84db,APIs/codat.io/bank-feeds/2.1.0/openapi.yaml,S1,retry,1,Input variant,Set 13 x-internal flags to false,PASS,0,
+7832fcefbcf9b73bf892,APIs/codat.io/banking/2.1.0/openapi.yaml,S1,default,1,Input variant,Set 21 x-internal flags to false,PASS,0,
+d725e2f103c947c9bd37,APIs/codat.io/commerce/2.1.0/openapi.yaml,S1,default,1,Input variant,Set 35 x-internal flags to false,PASS,0,
+2fdd97012c88713f35b0,APIs/codat.io/sync-for-commerce/1.1/openapi.yaml,S1,retry,1,Input variant,Set 37 x-internal flags to false,PASS,0,
+f37833dac292f7113889,APIs/codat.io/sync-for-expenses/prealpha/openapi.yaml,S1,default,1,Input variant,Set 14 x-internal flags to false,PASS,0,
+558a7b441ce943cda69b,APIs/cpy.re/peertube/5.1.0/openapi.yaml,I6,default,2,Additional Java edit,Also wrap tags in a new ArrayList at the four failing addAll calls,PASS,0,
+93d60af8ca369bba86d9,APIs/telnyx.com/2.0.0/openapi.yaml,N3,retry,2,Additional Java edit,Also remove the four unused imports of skipped multipart models,PASS,0,

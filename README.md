@@ -4,7 +4,7 @@ Test whether real API definitions produce clients that compile. Run the same col
 
 The first verified profile is **Java Spring RestClient with Jackson 2**. Surveyor tests generation through either the CLI or Maven plugin. A separate Maven process runs `mvn compile` in the generated project. The survey does not exercise live endpoints or JSON behavior at runtime.
 
-[Full APIs.guru survey results](reports/2026-12-28-java-restclient-jackson/report.md) · [Reproduce the six-definition pilot](docs/pilot.md) · [Manifest and catalog reference](docs/configuration.md) · [Apache 2.0](LICENSE)
+[Full APIs.guru survey results](reports/2026-12-28-java-restclient-jackson/report.md) · [Compilation failure analysis](reports/2026-12-28-java-restclient-jackson/compilation/report.md) · [Reproduce the six-definition pilot](docs/pilot.md) · [Manifest and catalog reference](docs/configuration.md) · [Apache 2.0](LICENSE)
 
 ## Try a local example
 
