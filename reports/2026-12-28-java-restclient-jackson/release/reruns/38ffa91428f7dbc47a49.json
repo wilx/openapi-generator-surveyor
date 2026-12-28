@@ -1,0 +1,44 @@
+{
+  "id" : "38ffa91428f7dbc47a49",
+  "path" : "APIs/amazonaws.com/ec2/2016-11-15/openapi.yaml",
+  "profile" : "restclient-jackson",
+  "key" : "8eecd4e9e6a7f7d8a98e7229d460ea9fa9709b80996286af1b7893eb1762b40a",
+  "inputs" : {
+    "entry" : "files/APIs/amazonaws.com/ec2/2016-11-15/openapi.yaml",
+    "contents" : {
+      "APIs/amazonaws.com/ec2/2016-11-15/openapi.yaml" : "4b4da0ce2b0c6ab3d0fe912f4472532c09749481ce4cb2dc03e60660fcefee77"
+    },
+    "remotes" : { }
+  },
+  "settings" : {
+    "generator" : "java",
+    "library" : "restclient",
+    "options" : {
+      "serializationLibrary" : "jackson"
+    },
+    "sourceDir" : "src/main/java",
+    "sources" : "**/*.java",
+    "classes" : "target/classes/**/*.class",
+    "compile" : [ "mvn", "compile" ],
+    "evidence" : {
+      "pom.xml" : [ "<artifactId>spring-web</artifactId>", "<groupId>com.fasterxml.jackson.core</groupId>" ],
+      "src/main/java/org/openapitools/client/ApiClient.java" : [ "org.springframework.web.client.RestClient", "com.fasterxml.jackson.databind" ]
+    }
+  },
+  "timeout" : 300,
+  "attempts" : [ {
+    "mode" : "default",
+    "generation" : {
+      "status" : "GENERATION",
+      "exitCode" : 1,
+      "milliseconds" : 1318,
+      "diagnostics" : [ "[main] WARN  i.s.v.p.util.DeserializationUtils - The incoming YAML document exceeds the limit: 3145728 code points.; Max code points: 3145728", "io.swagger.v3.parser.util.DeserializationUtils$SnakeException: The incoming YAML document exceeds the limit: 3145728 code points.; Max code points: 3145728", "Caused by: org.yaml.snakeyaml.error.YAMLException: The incoming YAML document exceeds the limit: 3145728 code points.", "[main] ERROR i.s.v.p.util.DeserializationUtils - Error parsing content", "com.fasterxml.jackson.dataformat.yaml.JacksonYAMLParseException: The incoming YAML document exceeds the limit: 3145728 code points.", "Caused by: org.yaml.snakeyaml.error.YAMLException: The incoming YAML document exceeds the limit: 3145728 code points.", "[main] ERROR i.s.v.p.util.DeserializationUtils - Error parsing content", "com.fasterxml.jackson.dataformat.yaml.JacksonYAMLParseException: The incoming YAML document exceeds the limit: 3145728 code points.", "Caused by: org.yaml.snakeyaml.error.YAMLException: The incoming YAML document exceeds the limit: 3145728 code points.", "[main] WARN  i.swagger.v3.parser.OpenAPIV3Parser - Exception while parsing:", "com.fasterxml.jackson.dataformat.yaml.JacksonYAMLParseException: The incoming YAML document exceeds the limit: 3145728 code points.", "Caused by: org.yaml.snakeyaml.error.YAMLException: The incoming YAML document exceeds the limit: 3145728 code points.", "[main] WARN  i.s.parser.util.DeserializationUtils - Error snake-parsing yaml content", "io.swagger.parser.util.DeserializationUtils$SnakeException: Exception safe-checking yaml content  (maxDepth 2000, maxYamlAliasesForCollections 2147483647)", "Caused by: org.yaml.snakeyaml.error.YAMLException: The incoming YAML document exceeds the limit: 3145728 code points.", "[main] WARN  i.s.parser.util.DeserializationUtils - Error snake-parsing yaml content", "io.swagger.parser.util.DeserializationUtils$SnakeException: Exception safe-checking yaml content  (maxDepth 2000, maxYamlAliasesForCollections 2147483647)", "Caused by: org.yaml.snakeyaml.error.YAMLException: The incoming YAML document exceeds the limit: 3145728 code points.", "[main] ERROR i.s.parser.SwaggerCompatConverter - failed to read resource listing", "com.fasterxml.jackson.core.JsonParseException: Unrecognized token 'openapi': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')", "[main] ERROR i.s.parser.SwaggerCompatConverter - failed to read resource listing", "com.fasterxml.jackson.core.JsonParseException: Unrecognized token 'openapi': was expecting (JSON String, Number, Array, Object or token 'null', 'true' or 'false')", "Exception in thread \"main\" java.lang.RuntimeException: Unable to parse an OpenAPI document from '/job/input/files/APIs/amazonaws.com/ec2/2016-11-15/openapi.yaml' (no additional detail was reported by the OpenAPI parser). This can happen when the spec declares an OpenAPI version newer than what this generator's parser supports, or when the file is malformed." ]
+    },
+    "compilation" : {
+      "status" : "NOT_RUN",
+      "exitCode" : -1,
+      "milliseconds" : 0,
+      "diagnostics" : [ ]
+    }
+  } ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "build": "release",
+    "path": "APIs/ably.net/control/1.0.14/openapi.yaml",
+    "mode": "default",
+    "reason": "example",
+    "expected": [
+      "PASS",
+      "COMPILER"
+    ],
+    "observed": [
+      "PASS",
+      "COMPILER"
+    ],
+    "matched": true,
+    "evidence": "release/reruns/f35ac733321eb326d6a2.json"
+  },
+  {
+    "build": "release",
+    "path": "APIs/adyen.com/PayoutService/46/openapi.yaml",
+    "mode": "default",
+    "reason": "example",
+    "expected": [
+      "VALIDATION",
+      "NOT_RUN"
+    ],
+    "observed": [
+      "VALIDATION",
+      "NOT_RUN"
+    ],
+    "matched": true,
+    "evidence": "release/reruns/dceb0c6e2da3e7edc1d5.json"
+  },
+  {
+    "build": "release",
+    "path": "APIs/amazonaws.com/ec2/2016-11-15/openapi.yaml",
+    "mode": "default",
+    "reason": "example",
+    "expected": [
+      "GENERATION",
+      "NOT_RUN"
+    ],
+    "observed": [
+      "GENERATION",
+      "NOT_RUN"
+    ],
+    "matched": true,
+    "evidence": "release/reruns/38ffa91428f7dbc47a49.json"
+  },
+  {
+    "build": "local",
+    "path": "APIs/ably.net/control/1.0.14/openapi.yaml",
+    "mode": "default",
+    "reason": "example",
+    "expected": [
+      "PASS",
+      "COMPILER"
+    ],
+    "observed": [
+      "PASS",
+      "COMPILER"
+    ],
+    "matched": true,
+    "evidence": "local/reruns/f35ac733321eb326d6a2.json"
+  },
+  {
+    "build": "local",
+    "path": "APIs/adyen.com/PayoutService/46/openapi.yaml",
+    "mode": "default",
+    "reason": "example",
+    "expected": [
+      "VALIDATION",
+      "NOT_RUN"
+    ],
+    "observed": [
+      "VALIDATION",
+      "NOT_RUN"
+    ],
+    "matched": true,
+    "evidence": "local/reruns/dceb0c6e2da3e7edc1d5.json"
+  },
+  {
+    "build": "local",
+    "path": "APIs/amazonaws.com/ec2/2016-11-15/openapi.yaml",
+    "mode": "default",
+    "reason": "example",
+    "expected": [
+      "GENERATION",
+      "NOT_RUN"
+    ],
+    "observed": [
+      "GENERATION",
+      "NOT_RUN"
+    ],
+    "matched": true,
+    "evidence": "local/reruns/38ffa91428f7dbc47a49.json"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "compiled" : 3718,
+  "expected" : 4138,
+  "generated" : 3833,
+  "primary" : {
+    "PASS" : 3718,
+    "VALIDATION" : 68,
+    "GENERATION" : 33,
+    "COMPILER" : 115,
+    "INPUT" : 204
+  },
+  "recorded" : 4138,
+  "retries" : {
+    "PASS" : 52,
+    "GENERATION" : 1,
+    "COMPILER" : 15
+  }
+}

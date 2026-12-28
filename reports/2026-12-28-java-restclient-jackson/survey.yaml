@@ -1,0 +1,13 @@
+revision: f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49
+root: ../../inputs/openapi-directory-f04b8d0
+include: ["APIs/**/*.yaml"]
+profiles: [restclient-jackson]
+builds:
+  - {id: release, runner: cli, version: 7.29.0}
+  - {id: local, runner: cli, version: 7.30.0-SNAPSHOT, revision: 8cb07af927c214cc8499296338e5a503f411130e}
+allowHosts: [api.beezup.com]
+container: true
+image: maven@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584
+generateJobs: 2
+compileJobs: 2
+timeoutSeconds: 300

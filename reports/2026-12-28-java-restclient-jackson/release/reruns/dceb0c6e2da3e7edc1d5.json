@@ -1,0 +1,44 @@
+{
+  "id" : "dceb0c6e2da3e7edc1d5",
+  "path" : "APIs/adyen.com/PayoutService/46/openapi.yaml",
+  "profile" : "restclient-jackson",
+  "key" : "b06f07efc6f4eb14c67dbce06aee9989c3c148860c1e55e8d6908f6433433b1f",
+  "inputs" : {
+    "entry" : "files/APIs/adyen.com/PayoutService/46/openapi.yaml",
+    "contents" : {
+      "APIs/adyen.com/PayoutService/46/openapi.yaml" : "1dc1c9769c71e7222f0c8ba7cfa9ac2194ca99834bf2cb4b07b76e31e9b82c48"
+    },
+    "remotes" : { }
+  },
+  "settings" : {
+    "generator" : "java",
+    "library" : "restclient",
+    "options" : {
+      "serializationLibrary" : "jackson"
+    },
+    "sourceDir" : "src/main/java",
+    "sources" : "**/*.java",
+    "classes" : "target/classes/**/*.class",
+    "compile" : [ "mvn", "compile" ],
+    "evidence" : {
+      "pom.xml" : [ "<artifactId>spring-web</artifactId>", "<groupId>com.fasterxml.jackson.core</groupId>" ],
+      "src/main/java/org/openapitools/client/ApiClient.java" : [ "org.springframework.web.client.RestClient", "com.fasterxml.jackson.databind" ]
+    }
+  },
+  "timeout" : 300,
+  "attempts" : [ {
+    "mode" : "default",
+    "generation" : {
+      "status" : "VALIDATION",
+      "exitCode" : 1,
+      "milliseconds" : 790,
+      "diagnostics" : [ "Exception in thread \"main\" org.openapitools.codegen.SpecValidationException: There were issues with the specification. The option can be disabled via validateSpec (Maven/Gradle) or --skip-validate-spec (CLI).", "| Error count: 1, Warning count: 0", "Errors:", "-attribute components.schemas.DeviceRenderOptions.default is not of type `array`" ]
+    },
+    "compilation" : {
+      "status" : "NOT_RUN",
+      "exitCode" : -1,
+      "milliseconds" : 0,
+      "diagnostics" : [ ]
+    }
+  } ]
+}
