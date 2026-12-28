@@ -1,0 +1,19 @@
+#!/bin/sh
+# Fetch only the six named files. Never overwrite an existing input.
+set -eu
+project=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+target="$project/inputs/openapi-directory"
+revision=$(awk '$1 == "revision:" {print $2}' "$project/examples/pilot.yaml")
+mkdir -p "$target"
+cd "$target"
+while read -r hash file; do
+    if [ ! -e "$file" ]; then
+        mkdir -p "$(dirname "$file")"
+        part=$(mktemp "$file.part.XXXXXX")
+        curl -fsS --retry 2 --max-time 120 \
+          "https://raw.githubusercontent.com/APIs-guru/openapi-directory/$revision/$file" -o "$part"
+        echo "$hash  $part" | sha256sum --check
+        mv -n "$part" "$file"
+    fi
+done < "$project/examples/pilot.sha256"
+sha256sum --check "$project/examples/pilot.sha256"

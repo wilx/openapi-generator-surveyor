@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.surveyor/
+results/
+inputs/
+*.log
+*.local.yaml
+.DS_Store

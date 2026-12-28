@@ -1,0 +1,20 @@
+# Checked against APIs-guru/openapi-directory at the revision below.
+revision: f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49
+root: ../inputs/openapi-directory
+include:
+  - APIs/1forge.com/0.0.1/swagger.yaml
+  - APIs/apis.guru/2.2.0/openapi.yaml
+  - APIs/azure.com/advisor/2017-03-31/swagger.yaml
+  - APIs/azure.com/advisor/2020-01-01/swagger.yaml
+  - APIs/googleapis.com/tasks/v1/openapi.yaml
+  - APIs/googleapis.com/drive/v3/openapi.yaml
+profiles: [restclient-jackson]
+builds:
+  - {id: release, runner: cli, version: 7.29.0}
+  - {id: local, runner: cli, version: 7.30.0-SNAPSHOT, revision: 8cb07af927c214cc8499296338e5a503f411130e}
+  - {id: plugin-release, runner: plugin, version: 7.29.0}
+  - {id: plugin-local, runner: plugin, version: 7.30.0-SNAPSHOT, revision: 8cb07af927c214cc8499296338e5a503f411130e}
+container: true
+generateJobs: 2
+compileJobs: 2
+timeoutSeconds: 240

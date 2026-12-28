@@ -1,0 +1,16 @@
+# Intentionally invalid. The path parameter is absent from the operation.
+openapi: 3.0.3
+info:
+  title: Validation retry
+  version: 1.0.0
+paths:
+  /orders/{id}:
+    get:
+      operationId: findOrder
+      responses:
+        '200':
+          description: A single order
+          content:
+            application/json:
+              schema:
+                type: string

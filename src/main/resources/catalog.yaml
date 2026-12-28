@@ -1,0 +1,12 @@
+restclient-jackson:
+  generator: java
+  library: restclient
+  options:
+    serializationLibrary: jackson
+  sourceDir: src/main/java
+  sources: "**/*.java"
+  classes: "target/classes/**/*.class"
+  compile: [mvn, compile]
+  evidence:
+    pom.xml: ["<artifactId>spring-web</artifactId>", "<groupId>com.fasterxml.jackson.core</groupId>"]
+    src/main/java/org/openapitools/client/ApiClient.java: ["org.springframework.web.client.RestClient", "com.fasterxml.jackson.databind"]

@@ -1,0 +1,11 @@
+# Use --root to point at a specific checkout of APIs-guru/openapi-directory.
+root: ../inputs/openapi-directory
+include:
+  - "APIs/**/*.yaml"
+profiles: [restclient-jackson]
+builds:
+  - {id: release, runner: cli, version: 7.29.0}
+container: true
+generateJobs: 1
+compileJobs: 1
+timeoutSeconds: 300

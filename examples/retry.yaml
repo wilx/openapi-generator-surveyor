@@ -1,0 +1,6 @@
+root: .
+include: [missing-parameter.yaml]
+profiles: [restclient-jackson]
+builds:
+  - {id: release, runner: cli, version: 7.29.0}
+  - {id: plugin, runner: plugin, version: 7.29.0}

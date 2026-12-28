@@ -1,0 +1,190 @@
+package io.github.wilx.surveyor;
+
+import static io.github.wilx.surveyor.FilesEx.*;
+import static io.github.wilx.surveyor.Results.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+
+class SurveyTest {
+    @TempDir Path temp;
+
+    // Deterministic generator and compiler stand-ins exercise the real scheduler and on-disk
+    // results.
+    static class Fixture extends Runner {
+        final AtomicInteger activeGen = new AtomicInteger(), activeCompile = new AtomicInteger();
+        final AtomicInteger genPeak = new AtomicInteger(), compilePeak = new AtomicInteger();
+        final CountDownLatch twoCompilers = new CountDownLatch(2);
+        final Queue<String> calls = new ConcurrentLinkedQueue<>();
+
+        Fixture(Plan p) {
+            super(p, p.manifest.builds.get(0), false);
+        }
+
+        @Override
+        Map<String, String> artifacts() {
+            return Map.of("jar", "hash");
+        }
+
+        @Override
+        String inspect(Path dir, String... options) {
+            return "";
+        }
+
+        @Override
+        String tools(Path dir) {
+            return "test tools";
+        }
+
+        @Override
+        Exit generate(
+                Path job, String entry, Plan.Profile profile, boolean retry, Path log, int timeout)
+                throws Exception {
+            genPeak.accumulateAndGet(activeGen.incrementAndGet(), Math::max);
+            try {
+                String file = Path.of(entry).getFileName().toString();
+                if (!file.equals("probe.yaml")) calls.add(file + (retry ? "/retry" : ""));
+                String message =
+                        switch (file) {
+                            case "validation.yaml" -> retry ? "" : "SpecValidationException";
+                            case "oom.yaml" -> "java.lang.OutOfMemoryError";
+                            default -> "";
+                        };
+                Files.writeString(log, message);
+                if (file.equals("timeout.yaml")) return new Exit(-1, 20, true);
+                if (!message.isBlank()) return new Exit(1, 10, false);
+                var out = job.resolve("generated");
+                for (var pair : profile.evidence().entrySet()) {
+                    Path dest = out.resolve(pair.getKey());
+                    Files.createDirectories(dest.getParent());
+                    Files.writeString(dest, String.join("\n", pair.getValue()));
+                }
+                Files.writeString(job.resolve("id"), file);
+                return new Exit(0, 5, false);
+            } finally {
+                activeGen.decrementAndGet();
+            }
+        }
+
+        @Override
+        Exit compile(Path job, Plan.Profile profile, Path log, int timeout) throws Exception {
+            compilePeak.accumulateAndGet(activeCompile.incrementAndGet(), Math::max);
+            try {
+                twoCompilers.countDown();
+                if (!twoCompilers.await(5, TimeUnit.SECONDS))
+                    throw new IOException("No compiler overlap");
+                boolean missing = Files.readString(job.resolve("id")).equals("missing.yaml");
+                Files.writeString(log, missing ? "Could not resolve dependencies" : "");
+                if (missing) return new Exit(1, 1, false);
+                Files.createDirectories(job.resolve("generated/target/classes"));
+                Files.writeString(job.resolve("generated/target/classes/X.class"), "fixture");
+                return new Exit(0, 2, false);
+            } finally {
+                activeCompile.decrementAndGet();
+            }
+        }
+    }
+
+    @Test
+    void boundedStagesRetryFailureIsolationAndResume() throws Exception {
+        var opts = new Surveyor();
+        opts.root = temp.resolve("specs");
+        Files.createDirectory(opts.root);
+        opts.generateJobs = 1;
+        opts.compileJobs = 2;
+        var files =
+                List.of(
+                        "a.yaml",
+                        "b.yaml",
+                        "oom.yaml",
+                        "missing.yaml",
+                        "timeout.yaml",
+                        "validation.yaml",
+                        "z.yaml");
+        for (String file : files) Files.writeString(opts.root.resolve(file), "openapi: 3.0.3");
+        var selection = Inputs.discover(opts.root, files);
+        var fixture = new Fixture(new Plan(opts));
+        var out = temp.resolve("release");
+        var survey = new Survey(fixture, out);
+        assertTrue(survey.run(selection, false));
+        assertEquals(1, fixture.genPeak.get());
+        assertEquals(2, fixture.compilePeak.get());
+        assertEquals(8, fixture.calls.size());
+        var saved = load(out);
+        assertEquals(7, saved.size());
+        var validation = saved.get("validation.yaml [restclient-jackson]");
+        assertEquals(Status.VALIDATION, validation.first().outcome());
+        assertEquals(SKIP, validation.first().compilation());
+        assertTrue(find(validation, "retry").passed());
+        assertTrue(Files.exists(out.resolve("logs/" + validation.id() + "/default/generate.log")));
+        assertEquals(Status.MEMORY, saved.get("oom.yaml [restclient-jackson]").first().outcome());
+        assertEquals(
+                Status.TIMEOUT, saved.get("timeout.yaml [restclient-jackson]").first().outcome());
+        assertEquals(
+                Status.DEPENDENCY,
+                saved.get("missing.yaml [restclient-jackson]").first().outcome());
+        assertTrue(saved.get("z.yaml [restclient-jackson]").first().passed());
+
+        // Recreate an interrupted run with one unfinished case.
+        fixture.calls.clear();
+        var last = saved.get("z.yaml [restclient-jackson]");
+        Files.delete(out.resolve("cases/" + last.id() + ".json"));
+        assertThrows(IOException.class, () -> compare(out, out, temp.resolve("partial.json")));
+        survey.run(selection, true);
+        assertEquals(List.of("z.yaml"), List.copyOf(fixture.calls));
+        assertEquals(7, load(out).size());
+        // A crash between validation and retry must not run the primary attempt again.
+        fixture.calls.clear();
+        var checkpoint = out.resolve("cases/" + validation.id() + ".json");
+        var partial = JSON.readTree(Files.readAllBytes(checkpoint));
+        ((com.fasterxml.jackson.databind.node.ArrayNode) partial.get("attempts")).remove(1);
+        save(checkpoint, partial);
+        assertThrows(IOException.class, () -> compare(out, out, temp.resolve("partial.json")));
+        survey.run(selection, true);
+        assertEquals(List.of("validation.yaml/retry"), List.copyOf(fixture.calls));
+        assertEquals(validation, load(out).get(validation.identity()));
+        fixture.calls.clear();
+        survey.rerun(validation.id(), "retry");
+        assertTrue(fixture.calls.contains("validation.yaml/retry"));
+        Files.delete(opts.root.resolve("validation.yaml"));
+        assertThrows(ExecutionException.class, () -> survey.run(selection, true));
+        assertEquals(validation, load(out).get(validation.identity()));
+        Files.writeString(opts.root.resolve("validation.yaml"), "changed");
+        assertThrows(IOException.class, () -> survey.rerun(validation.id(), "retry"));
+        assertThrows(ExecutionException.class, () -> survey.run(selection, true));
+    }
+
+    @Test
+    void killsATimedOutProcess() throws Exception {
+        var opts = new Surveyor();
+        var plan = new Plan(opts);
+        var runner = new Runner(plan, plan.manifest.builds.get(0), false);
+        var exit =
+                runner.execute(
+                        temp,
+                        List.of(
+                                "java",
+                                "-cp",
+                                System.getProperty("java.class.path"),
+                                Sleeper.class.getName()),
+                        false,
+                        false,
+                        temp.resolve("log"),
+                        1);
+        assertTrue(exit.timeout());
+    }
+
+    public static class Sleeper {
+        public static void main(String[] args) throws InterruptedException {
+            Thread.sleep(60_000);
+        }
+    }
+}
