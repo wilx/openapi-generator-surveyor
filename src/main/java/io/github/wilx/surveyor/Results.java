@@ -252,10 +252,11 @@ final class Results {
                         + failures);
     }
 
-    static Map<String, Case> load(Path dir) throws IOException {
+    static Map<String, Case> load(Path dir, DiskSpace disk) throws IOException {
         Map<String, Case> cases = new TreeMap<>();
         try (var files = Files.newDirectoryStream(dir.resolve("cases"), "*.json")) {
             for (var file : files) {
+                disk.poll();
                 Case c = JSON.readValue(Files.readAllBytes(file), Case.class);
                 cases.put(c.identity(), c);
             }
@@ -263,11 +264,11 @@ final class Results {
         return cases;
     }
 
-    private static Map<String, Case> completedCases(Path dir) throws IOException {
+    private static Map<String, Case> completedCases(Path dir, DiskSpace disk) throws IOException {
         var path = dir.resolve("summary.json");
         if (!Files.isRegularFile(path)) throw new IOException("Unfinished survey: " + dir);
         var summary = JSON.readTree(Files.readAllBytes(path));
-        var cases = load(dir);
+        var cases = load(dir, disk);
         if (cases.values().stream().anyMatch(Case::pendingRetry)
                 || cases.size() != summary.path("expected").asInt(-1)
                 || cases.size() != summary.path("recorded").asInt(-1))
@@ -352,11 +353,13 @@ final class Results {
                 persistent);
     }
 
-    static void compare(Path left, Path right, Path output) throws IOException {
+    static void compare(Path left, Path right, Path output, DiskSpace disk) throws IOException {
+        disk.watch(output.toAbsolutePath().getParent());
+        disk.check();
         Run base = JSON.readValue(Files.readAllBytes(left.resolve("run.json")), Run.class);
         Run current = JSON.readValue(Files.readAllBytes(right.resolve("run.json")), Run.class);
-        var a = completedCases(left);
-        var b = completedCases(right);
+        var a = completedCases(left, disk);
+        var b = completedCases(right, disk);
         var ids = new TreeSet<>(a.keySet());
         ids.addAll(b.keySet());
         var changes = new ArrayList<Difference>();
@@ -368,6 +371,7 @@ final class Results {
                         && base.environment.equals(current.environment)
                         && base.build.runner().equals(current.build.runner());
         for (String id : ids) {
+            disk.poll();
             Case x = a.get(id), y = b.get(id);
             boolean compatible =
                     sameTools
@@ -391,6 +395,7 @@ final class Results {
                     added.removeAll(base.available.getOrDefault(key, List.of()));
                     if (!added.isEmpty()) additions.put(key, List.copyOf(added));
                 });
+        disk.check();
         save(
                 output,
                 Map.of(

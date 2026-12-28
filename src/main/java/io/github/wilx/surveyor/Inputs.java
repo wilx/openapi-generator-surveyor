@@ -24,11 +24,12 @@ final class Inputs {
         return path.getFileSystem().getPathMatcher("glob:" + expanded).matches(path);
     }
 
-    static Selection discover(Path root, List<String> include) throws IOException {
+    static Selection discover(Path root, List<String> include, DiskSpace disk) throws IOException {
         if (!Files.isDirectory(root)) throw new IOException("Missing input root " + root);
         Set<String> files = new TreeSet<>();
         Map<String, String> skipped = new TreeMap<>();
         for (String pattern : include) {
+            disk.poll();
             if (Path.of(pattern).isAbsolute())
                 pattern = root.relativize(Path.of(pattern)).toString();
             Path target = under(root, pattern);
@@ -42,9 +43,11 @@ final class Inputs {
             }
             int matched = 0;
             try (var tree = Files.walk(directory ? target : root)) {
-                for (Path path :
-                        tree.filter(p -> Files.isRegularFile(p, LinkOption.NOFOLLOW_LINKS))
-                                .toList()) {
+                var paths = tree.iterator();
+                while (paths.hasNext()) {
+                    disk.poll();
+                    Path path = paths.next();
+                    if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) continue;
                     Path rel = root.relativize(path);
                     String key = rel.toString();
                     if (glob && !matches(pattern, rel)) continue;
@@ -107,8 +110,10 @@ final class Inputs {
         final Path directory;
         final List<String> hosts;
         final Fetch fetch;
+        final DiskSpace disk;
 
-        Cache(Path directory, List<String> hosts, Fetch fetch) {
+        Cache(Path directory, List<String> hosts, Fetch fetch, DiskSpace disk) {
+            this.disk = disk;
             this.directory = directory;
             this.hosts = hosts;
             this.fetch = fetch;
@@ -133,7 +138,9 @@ final class Inputs {
             }
             if (fetch == null)
                 throw new IOException("Schema not cached: " + uri + " (run prepare)");
+            disk.check();
             byte[] bytes = fetch.get(uri);
+            disk.check();
             Files.createDirectories(directory);
             Files.write(file, bytes, StandardOpenOption.CREATE_NEW);
             save(lock, Map.of("url", uri.toString(), "sha256", hash(bytes)));
@@ -158,6 +165,7 @@ final class Inputs {
     }
 
     private Path copy(URI uri) throws IOException {
+        cache.disk.poll();
         if (seen.containsKey(uri)) return seen.get(uri);
         if (seen.size() >= 4096) throw new IOException("Reference graph exceeds 4096 documents");
         boolean local = "file".equals(uri.getScheme());
@@ -189,6 +197,7 @@ final class Inputs {
             return target;
         }
         boolean changed = node != null && rewrite(node, uri, target);
+        cache.disk.poll();
         Files.write(target, changed ? JSON.writeValueAsBytes(node) : bytes);
         return target;
     }

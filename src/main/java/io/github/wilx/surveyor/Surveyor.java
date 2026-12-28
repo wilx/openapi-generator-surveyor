@@ -19,6 +19,16 @@ import java.util.concurrent.Callable;
                 "Prepare toolchains, run OpenAPI client surveys, rerun cases or compare saved"
                         + " builds.")
 public final class Surveyor implements Callable<Integer> {
+    final DiskSpace disk;
+
+    public Surveyor() {
+        this(new DiskSpace());
+    }
+
+    Surveyor(DiskSpace disk) {
+        this.disk = disk;
+    }
+
     enum Action {
         prepare,
         run,
@@ -88,13 +98,25 @@ public final class Surveyor implements Callable<Integer> {
 
     @Override
     public Integer call() throws Exception {
+        try {
+            return execute();
+        } catch (DiskSpace.Stop stop) {
+            System.err.println("Surveyor stopped. " + stop.getMessage());
+            if (command == Action.run)
+                System.err.println("Repeat the run with --resume to reuse completed cases.");
+            return 1;
+        }
+    }
+
+    private int execute() throws Exception {
         if (command == Action.compare) {
             if (inputs.size() != 2)
                 throw new IllegalArgumentException("Expected baseline and candidate directories");
             Results.compare(
                     Path.of(inputs.get(0)),
                     Path.of(inputs.get(1)),
-                    (out == null ? Path.of("results/comparison.json") : out).toAbsolutePath());
+                    (out == null ? Path.of("results/comparison.json") : out).toAbsolutePath(),
+                    disk);
             return 0;
         }
         Plan plan = new Plan(this);
@@ -106,21 +128,34 @@ public final class Surveyor implements Callable<Integer> {
             throw new IllegalArgumentException(
                     "rerun requires --build ID --case ID [--attempt default|retry]");
         boolean prepare = command == Action.prepare;
+        var runners = new ArrayList<Runner>();
+        disk.watch(Path.of(System.getProperty("java.io.tmpdir")));
+        if (prepare && !plan.manifest.allowHosts.isEmpty()) disk.watch(plan.cache);
+        for (Build b : plan.manifest.builds) {
+            if (build != null && !build.equals(b.id())) continue;
+            var runner = new Runner(plan, b, prepare);
+            runners.add(runner);
+            if (!runner.docker) disk.watch(runner.repository);
+            if (!prepare) {
+                Path target = output.resolve(b.id());
+                disk.watch(command == Action.rerun ? target.resolve("reruns") : target);
+            }
+        }
+        if (runners.isEmpty()) throw new IllegalArgumentException("Unknown build " + build);
+        disk.check();
         Inputs.Selection selection = null;
         if (command == Action.run || (prepare && !plan.manifest.allowHosts.isEmpty())) {
-            selection = Inputs.discover(plan.root, plan.manifest.include);
+            selection = Inputs.discover(plan.root, plan.manifest.include, disk);
             if (selection.files().isEmpty())
                 throw new IOException("No inputs selected: " + selection.skipped());
             if (!selection.skipped().isEmpty())
                 System.err.println("Skipped: " + selection.skipped());
             if (prepare) prefetch(plan, selection);
         }
-        boolean found = false;
         int code = 0;
-        for (Build b : plan.manifest.builds) {
-            if (build != null && !build.equals(b.id())) continue;
-            found = true;
-            var runner = new Runner(plan, b, prepare);
+        for (Runner runner : runners) {
+            disk.check();
+            var b = runner.build;
             System.out.printf(
                     "%s %s (%s)%n", command, b.id(), runner.docker ? "container" : "local");
             if (prepare) {
@@ -131,13 +166,15 @@ public final class Surveyor implements Callable<Integer> {
                 else if (!survey.run(selection, resume)) code = 1;
             }
         }
-        if (!found) throw new IllegalArgumentException("Unknown build " + build);
+        disk.check();
         return code;
     }
 
     private static void prefetch(Plan plan, Inputs.Selection selection) throws Exception {
-        var cache = new Inputs.Cache(plan.cache, plan.manifest.allowHosts, Inputs::download);
+        var cache =
+                new Inputs.Cache(plan.cache, plan.manifest.allowHosts, Inputs::download, plan.disk);
         for (String file : selection.files()) {
+            plan.disk.poll();
             Path tmp = Files.createTempDirectory("surveyor-schema");
             try {
                 new Inputs(plan.root, tmp, cache).stage(file);

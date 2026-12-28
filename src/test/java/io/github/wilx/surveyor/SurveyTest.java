@@ -12,6 +12,7 @@ import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 class SurveyTest {
@@ -110,7 +111,7 @@ class SurveyTest {
                         "validation.yaml",
                         "z.yaml");
         for (String file : files) Files.writeString(opts.root.resolve(file), "openapi: 3.0.3");
-        var selection = Inputs.discover(opts.root, files);
+        var selection = Inputs.discover(opts.root, files, opts.disk);
         var fixture = new Fixture(new Plan(opts));
         var out = temp.resolve("release");
         var survey = new Survey(fixture, out);
@@ -118,7 +119,7 @@ class SurveyTest {
         assertEquals(1, fixture.genPeak.get());
         assertEquals(2, fixture.compilePeak.get());
         assertEquals(8, fixture.calls.size());
-        var saved = load(out);
+        var saved = load(out, opts.disk);
         assertEquals(7, saved.size());
         var validation = saved.get("validation.yaml [restclient-jackson]");
         assertEquals(Status.VALIDATION, validation.first().outcome());
@@ -137,29 +138,82 @@ class SurveyTest {
         fixture.calls.clear();
         var last = saved.get("z.yaml [restclient-jackson]");
         Files.delete(out.resolve("cases/" + last.id() + ".json"));
-        assertThrows(IOException.class, () -> compare(out, out, temp.resolve("partial.json")));
+        assertThrows(
+                IOException.class,
+                () -> compare(out, out, temp.resolve("partial.json"), opts.disk));
         survey.run(selection, true);
         assertEquals(List.of("z.yaml"), List.copyOf(fixture.calls));
-        assertEquals(7, load(out).size());
+        assertEquals(7, load(out, opts.disk).size());
         // A crash between validation and retry must not run the primary attempt again.
         fixture.calls.clear();
         var checkpoint = out.resolve("cases/" + validation.id() + ".json");
         var partial = JSON.readTree(Files.readAllBytes(checkpoint));
         ((com.fasterxml.jackson.databind.node.ArrayNode) partial.get("attempts")).remove(1);
         save(checkpoint, partial);
-        assertThrows(IOException.class, () -> compare(out, out, temp.resolve("partial.json")));
+        assertThrows(
+                IOException.class,
+                () -> compare(out, out, temp.resolve("partial.json"), opts.disk));
         survey.run(selection, true);
         assertEquals(List.of("validation.yaml/retry"), List.copyOf(fixture.calls));
-        assertEquals(validation, load(out).get(validation.identity()));
+        assertEquals(validation, load(out, opts.disk).get(validation.identity()));
         fixture.calls.clear();
         survey.rerun(validation.id(), "retry");
         assertTrue(fixture.calls.contains("validation.yaml/retry"));
         Files.delete(opts.root.resolve("validation.yaml"));
         assertThrows(ExecutionException.class, () -> survey.run(selection, true));
-        assertEquals(validation, load(out).get(validation.identity()));
+        assertEquals(validation, load(out, opts.disk).get(validation.identity()));
         Files.writeString(opts.root.resolve("validation.yaml"), "changed");
         assertThrows(IOException.class, () -> survey.rerun(validation.id(), "retry"));
         assertThrows(ExecutionException.class, () -> survey.run(selection, true));
+    }
+
+    @Test
+    void diskStopLeavesCompletedCasesAndResumesOnlyUnfinishedWork() throws Exception {
+        Path out = temp.resolve("results");
+        var low = new AtomicBoolean();
+        var disk = new DiskSpace(path -> low.get() ? 0 : DiskSpace.MINIMUM);
+        disk.watch(out);
+        var opts = new Surveyor(disk);
+        opts.root = temp;
+        var files = List.of("first.yaml", "second.yaml", "third.yaml");
+        for (String file : files) Files.writeString(temp.resolve(file), "openapi: 3.0.3");
+        var selection = Inputs.discover(temp, files, disk);
+        var fixture =
+                new Fixture(new Plan(opts)) {
+                    @Override
+                    Exit generate(
+                            Path job,
+                            String entry,
+                            Plan.Profile profile,
+                            boolean retry,
+                            Path log,
+                            int timeout)
+                            throws Exception {
+                        var result = super.generate(job, entry, profile, retry, log, timeout);
+                        // With two case workers at least one result is saved before the third
+                        // starts.
+                        if (entry.endsWith("third.yaml")) low.set(true);
+                        return result;
+                    }
+                };
+        fixture.twoCompilers.countDown();
+        var survey = new Survey(fixture, out);
+        assertThrows(DiskSpace.Stop.class, () -> survey.run(selection, false));
+        assertFalse(Files.exists(out.resolve("summary.json")));
+        assertFalse(Files.exists(out.resolve("logs")));
+
+        var fresh = new Surveyor();
+        fresh.root = temp;
+        var resumed = new Fixture(new Plan(fresh));
+        resumed.twoCompilers.countDown();
+        var completed = load(out, fresh.disk);
+        assertFalse(completed.isEmpty());
+        var unfinished = new TreeSet<>(files);
+        completed.values().forEach(c -> unfinished.remove(c.path()));
+        assertTrue(unfinished.contains("third.yaml"));
+        assertTrue(new Survey(resumed, out).run(selection, true));
+        assertEquals(unfinished, new TreeSet<>(resumed.calls));
+        assertEquals(files.size(), load(out, fresh.disk).size());
     }
 
     @Test

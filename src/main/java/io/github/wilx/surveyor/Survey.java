@@ -20,7 +20,7 @@ final class Survey {
         this.runner = runner;
         this.plan = runner.plan;
         this.output = output;
-        cache = new Inputs.Cache(plan.cache, plan.manifest.allowHosts, null);
+        cache = new Inputs.Cache(plan.cache, plan.manifest.allowHosts, null, plan.disk);
         generation = new Semaphore(plan.generators, true);
         compilation = new Semaphore(plan.compilers, true);
     }
@@ -68,6 +68,7 @@ final class Survey {
                 resume && Files.exists(record)
                         ? JSON.readValue(Files.readAllBytes(record), Case.class)
                         : null;
+        plan.disk.check();
         Path job = Files.createTempDirectory("surveyor-case-");
         try {
             Inputs.Snapshot snapshot;
@@ -87,6 +88,7 @@ final class Survey {
                 }
                 if (original != null && original.inputs() != null)
                     throw new IOException("Cannot restore original input: " + file, e);
+                plan.disk.check();
                 var reason = e.toString();
                 var result =
                         new Case(
@@ -132,6 +134,7 @@ final class Survey {
                                         id, file, profile, key, snapshot, settings, timeout,
                                         attempts));
                     removeTemp(job);
+                    plan.disk.check();
                     job = Files.createTempDirectory("surveyor-retry-");
                     if (!snapshot.equals(
                             new Inputs(plan.root, job.resolve("input"), cache).stage(file)))
@@ -141,6 +144,7 @@ final class Survey {
                 }
             }
             Case result = new Case(id, file, profile, key, snapshot, settings, timeout, attempts);
+            plan.disk.check();
             save(record, result);
             System.out.printf(
                     "%s %s %s%n",
@@ -177,6 +181,7 @@ final class Survey {
         } catch (IOException e) {
             gen = Stage.error(Status.TOOL, e.toString());
         }
+        plan.disk.check();
         if (gen.ok()) {
             try {
                 build = limited(compilation, () -> compile(runner, job, profile, timeout));
@@ -184,6 +189,7 @@ final class Survey {
                 build = Stage.error(Status.TOOL, e.toString());
             }
         }
+        plan.disk.check();
         var attempt = new Attempt(mode, gen, build);
         if (!attempt.passed()) {
             var logs =
@@ -193,6 +199,7 @@ final class Survey {
                 if (Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS))
                     Files.copy(path, logs.resolve(file), StandardCopyOption.REPLACE_EXISTING);
             }
+            plan.disk.check();
             save(logs.resolve("attempt.json"), attempt);
         }
         return attempt;
@@ -226,6 +233,7 @@ final class Survey {
                 throw new IOException(
                         "Build, tools, profiles or inventory changed. Use a new --out.");
         }
+        plan.disk.check();
         save(inventory, selection);
         save(meta, run);
         Files.createDirectories(output.resolve("cases"));
@@ -243,12 +251,16 @@ final class Survey {
                         results.add(completion.take().get());
                         pending--;
                     }
+                    plan.disk.poll();
                     completion.submit(
                             () -> evaluate(file, profile, output, resume, null, "default"));
                     pending++;
                 }
             }
             while (pending-- > 0) results.add(completion.take().get());
+        } catch (ExecutionException e) {
+            if (e.getCause() instanceof DiskSpace.Stop stop) throw stop;
+            throw e;
         } finally {
             pool.shutdownNow();
             pool.awaitTermination(30, TimeUnit.SECONDS);
@@ -256,6 +268,7 @@ final class Survey {
         if (!run.artifacts().equals(runner.artifacts()))
             throw new IOException("Build changed during run: " + runner.build.id());
         results.sort(Comparator.comparing(Case::identity));
+        plan.disk.check();
         report(output, results, expected, plan.rerunCommand(output));
         return run.profiles().values().stream().allMatch("verified"::equals);
     }

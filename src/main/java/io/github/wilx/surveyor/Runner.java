@@ -304,11 +304,20 @@ class Runner {
                         "MAVEN_OPTS",
                         "MAVEN_PROJECTBASEDIR")) pb.environment().remove(key);
         if (!docker && maven && generator) pb.environment().put("MAVEN_OPTS", "-Xmx16g");
+        plan.disk.check();
         long start = System.nanoTime();
         Process process = pb.start();
         boolean finished = false;
         try {
-            finished = process.waitFor(timeout, TimeUnit.SECONDS);
+            long deadline = start + TimeUnit.SECONDS.toNanos(timeout);
+            while (true) {
+                long remaining = deadline - System.nanoTime();
+                finished =
+                        process.waitFor(
+                                Math.min(remaining, DiskSpace.INTERVAL), TimeUnit.NANOSECONDS);
+                plan.disk.check();
+                if (finished || System.nanoTime() >= deadline) break;
+            }
             return new Exit(
                     finished ? process.exitValue() : -1,
                     TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start),

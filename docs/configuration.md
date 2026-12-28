@@ -77,6 +77,22 @@ Jobs use a read-only container filesystem, a private scratch directory, no netwo
 
 `--generate-jobs` and `--compile-jobs` default to one each. The two stages can overlap. Each generator gets `-Xmx16g`, including the Maven JVM when it runs the plugin. Compilation uses a separate process. Budget for native memory and concurrent compilers as well as generator heaps. A timeout ends its job and leaves other cases running.
 
+### Disk space monitoring
+
+Surveyor checks the usable space available to the current user before starting work. The minimum is 1 GiB (1,073,741,824 bytes) on each relevant host filesystem. For new directories it checks the nearest existing parent.
+
+| Command | Locations checked |
+| --- | --- |
+| `prepare` | JVM temporary directory, selected Maven repositories and the schema cache when remote fetching is enabled |
+| `run`, `rerun` | JVM temporary directory for staged files and generated projects, results destination and local Maven repositories |
+| `compare` | Directory containing the comparison file |
+
+Container jobs use host storage for generated projects. Their read-only Maven repositories and in-memory container filesystems are excluded.
+
+Surveyor checks again before launching each process, every second while it runs and between stages. The check is periodic. A large write can consume space between checks. If space drops below the minimum or the filesystem cannot be checked, Surveyor reports the affected path, stops the batch and exits with status 1. This interruption does not count as a client failure.
+
+After freeing space, repeat a stopped `run` with `--resume` and the original arguments. Saved cases are reused and unfinished work runs again. For other commands, repeat the original command.
+
 ## Extending the catalog
 
 Start with [catalog.yaml](../src/main/resources/catalog.yaml). Pass your file with `--catalog PATH` to both `prepare` and `run`. Catalogs define executable commands and must be trusted.

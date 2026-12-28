@@ -69,6 +69,8 @@ This fixture deliberately omits a path parameter. The default validation failure
 
 Each summary includes commands to reproduce failed attempts. Use `--attempt retry` to reproduce a recorded second attempt. A rerun writes under `reruns/` and leaves the original case intact. To resume an interrupted batch, repeat the original `run` command with `--resume`. For changed inputs, toolchains or generator artifacts, choose a new output directory.
 
+Surveyor requires at least **1 GiB of usable space** on each filesystem it writes to. If space falls below that limit, it stops active jobs and exits with an error. Free space and repeat the same `run` command with `--resume` to keep completed cases. See [disk space monitoring](docs/configuration.md#disk-space-monitoring) for details.
+
 ## Results
 
 Each build has its own directory.

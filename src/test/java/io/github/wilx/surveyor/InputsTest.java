@@ -12,6 +12,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 class InputsTest {
     @TempDir Path temp;
+    final DiskSpace disk = new DiskSpace();
 
     @Test
     void discoverRootsButKeepSharedFilesAndExplicitBadInputs() throws Exception {
@@ -27,10 +28,12 @@ class InputsTest {
         Files.writeString(root.resolve("bad.yaml"), "[");
         var selected =
                 Inputs.discover(
-                        root, List.of(".", "**/openapi.yaml", "one/openapi.yaml", "bad.yaml"));
+                        root,
+                        List.of(".", "**/openapi.yaml", "one/openapi.yaml", "bad.yaml"),
+                        disk);
         assertEquals(Set.of("one/openapi.yaml", "swagger.json", "bad.yaml"), selected.files());
         assertEquals(Set.of("money.yml"), selected.skipped().keySet());
-        var cache = new Inputs.Cache(temp, List.of(), null);
+        var cache = new Inputs.Cache(temp, List.of(), null, disk);
         for (String file : List.of("one/openapi.yaml", "swagger.json")) {
             Path stage = Files.createTempDirectory(temp, "stage");
             var snapshot = new Inputs(root, stage, cache).stage(file);
@@ -52,7 +55,8 @@ class InputsTest {
                                             ? "$ref: ./second"
                                             : "$ref: /first#/items")
                                     .getBytes();
-                        });
+                        },
+                        disk);
         Files.writeString(
                 temp.resolve("spec.yaml"),
                 "schema: { $ref: 'https://schemas.example/first#/items' }");
@@ -60,9 +64,9 @@ class InputsTest {
         assertEquals(2, requests.get());
         assertEquals(2, first.remotes().size());
         assertFalse(Files.readString(temp.resolve("a/files/spec.yaml")).contains("https://"));
-        var offline = new Inputs.Cache(online.directory, online.hosts, null);
+        var offline = new Inputs.Cache(online.directory, online.hosts, null, disk);
         assertEquals(first, new Inputs(temp, temp.resolve("b"), offline).stage("spec.yaml"));
-        var blocked = new Inputs.Cache(online.directory, List.of(), online.fetch);
+        var blocked = new Inputs.Cache(online.directory, List.of(), online.fetch, disk);
         assertThrows(
                 IOException.class,
                 () -> new Inputs(temp, temp.resolve("c"), blocked).stage("spec.yaml"));
@@ -88,7 +92,7 @@ class InputsTest {
                         new Inputs(
                                         root,
                                         temp.resolve("stage"),
-                                        new Inputs.Cache(temp, List.of(), null))
+                                        new Inputs.Cache(temp, List.of(), null, disk))
                                 .stage("api.yaml"));
     }
 

@@ -21,9 +21,15 @@ final class Catalog {
         if (runner.build.plugin() && runner.build.version().endsWith("SNAPSHOT"))
             runner.artifacts();
         Path job = probe();
-        runner.resolveRelease(job);
+        try {
+            runner.resolveRelease(job);
+        } catch (DiskSpace.Stop stop) {
+            removeTemp(job);
+            throw stop;
+        }
         removeTemp(job);
         for (var profile : runner.plan.variants().values()) {
+            runner.plan.disk.check();
             job = probe();
             try {
                 var stage = generate(runner, job, "probe.yaml", profile, false, 300);
@@ -31,6 +37,9 @@ final class Catalog {
                 var compilation = compile(runner, job, profile, 300);
                 if (!compilation.ok())
                     throw new IOException("Cannot compile sample: " + compilation.status());
+            } catch (DiskSpace.Stop stop) {
+                removeTemp(job);
+                throw stop;
             } catch (Exception e) {
                 System.err.println("Preparation failed. See " + job + " for logs.");
                 throw e;
@@ -102,6 +111,7 @@ final class Catalog {
             removeTemp(info);
         }
         for (var variant : plan.variants().entrySet()) {
+            plan.disk.check();
             String id = variant.getKey();
             var profile = variant.getValue();
             Path job = probe();

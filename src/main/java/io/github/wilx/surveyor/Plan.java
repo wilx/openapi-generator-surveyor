@@ -81,6 +81,7 @@ final class Plan {
         }
     }
 
+    final DiskSpace disk;
     final Manifest manifest;
     final Path base, root, cache, repo;
     final Map<String, Profile> catalog;
@@ -90,6 +91,7 @@ final class Plan {
     final int generators, compilers;
 
     Plan(Surveyor args) throws IOException {
+        disk = args.disk;
         Path file = args.manifest == null ? null : args.manifest.toAbsolutePath().normalize();
         manifestPath = file;
         catalogPath = args.catalog == null ? null : args.catalog.toAbsolutePath().normalize();
