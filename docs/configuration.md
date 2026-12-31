@@ -16,6 +16,7 @@ builds:
     runner: cli
     jar: ../openapi-generator/modules/openapi-generator-cli/target/openapi-generator-cli.jar
 timeoutSeconds: 180
+maxYamlCodePoints: 33554432
 generateJobs: 1
 compileJobs: 2
 container: false
@@ -76,6 +77,19 @@ The resolver handles file and HTTPS `$ref` links. It does not implement every JS
 Jobs use a read-only container filesystem, a private scratch directory, no network and a read-only Maven cache. The generator sees a staged input tree. Compilation sees the generated project. Use a dedicated cache with no credentials. Host preparation and remote schema fetching remain separate from this execution environment.
 
 `--generate-jobs` and `--compile-jobs` default to one each. The two stages can overlap. Each generator gets `-Xmx16g`, including the Maven JVM when it runs the plugin. Compilation uses a separate process. Budget for native memory and concurrent compilers as well as generator heaps. A timeout ends its job and leaves other cases running.
+
+### YAML document size
+
+`maxYamlCodePoints` limits each YAML input document to 33,554,432 Unicode code points by default. Set a positive integer in the manifest or override it with `--max-yaml-code-points`. For example, to double the limit for one survey, use the same override during preparation and execution.
+
+```sh
+surveyor prepare -m survey.yaml --max-yaml-code-points 67108864
+surveyor run -m survey.yaml --max-yaml-code-points 67108864 --out results/large
+```
+
+Surveyor applies the limit when scanning directories and staging specifications and referenced schemas. It passes `-DmaxYamlCodePoints=<limit>` to the CLI JVM before `-jar` and to the Maven plugin JVM through `MAVEN_OPTS`, including retries. This works locally and in containers. The separate compilation JVM, 16 GiB generator heap and 32 MiB download cap per remote schema are unchanged.
+
+Each build records the effective `maxYamlCodePoints` in `run.json`. The rerun commands in the summary include the value. Use a new output directory when changing the limit or starting from a run that predates this setting. Comparisons flag a change in the environment when the limits differ or only one run records a limit.
 
 ### Disk space monitoring
 

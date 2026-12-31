@@ -45,6 +45,7 @@ final class Survey {
                         run.tools(),
                         run.environment(),
                         run.heap(),
+                        run.maxYamlCodePoints(),
                         run.profiles().get(plan.variant(profile, settings)),
                         snapshot,
                         profile,
@@ -74,7 +75,7 @@ final class Survey {
             Inputs.Snapshot snapshot;
             List<Attempt> attempts = new ArrayList<>();
             try {
-                snapshot = new Inputs(plan.root, job.resolve("input"), cache).stage(file);
+                snapshot = new Inputs(plan, job.resolve("input"), cache).stage(file);
             } catch (IOException | IllegalArgumentException e) {
                 if (previous != null) {
                     if (previous.inputs() != null
@@ -137,7 +138,7 @@ final class Survey {
                     plan.disk.check();
                     job = Files.createTempDirectory("surveyor-retry-");
                     if (!snapshot.equals(
-                            new Inputs(plan.root, job.resolve("input"), cache).stage(file)))
+                            new Inputs(plan, job.resolve("input"), cache).stage(file)))
                         throw new IOException("Inputs changed during retry: " + file);
                     attempts.add(
                             execute(job, snapshot, settings, id, "retry", timeout, destination));

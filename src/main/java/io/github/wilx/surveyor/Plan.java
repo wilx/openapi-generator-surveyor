@@ -3,12 +3,16 @@ package io.github.wilx.surveyor;
 import static io.github.wilx.surveyor.FilesEx.*;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import org.yaml.snakeyaml.LoaderOptions;
 
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 
 final class Plan {
+    static final int DEFAULT_MAX_YAML_CODE_POINTS = 33_554_432;
     static final String IMAGE =
             "maven@sha256:1a352420f7aba21f5ad08df31bab55f74c013fb491f1ae8ab1dd7ff9ed698584";
 
@@ -23,6 +27,7 @@ final class Plan {
         public Map<String, Settings> overrides = Map.of();
         public List<String> allowHosts = List.of();
         public int generateJobs = 1, compileJobs = 1, timeoutSeconds = 180;
+        public int maxYamlCodePoints = DEFAULT_MAX_YAML_CODE_POINTS;
         public boolean container;
         public String image = IMAGE;
     }
@@ -88,7 +93,8 @@ final class Plan {
     final String catalogHash;
     final String maven;
     final Path manifestPath, catalogPath;
-    final int generators, compilers;
+    final int generators, compilers, maxYamlCodePoints;
+    final ObjectMapper inputYaml;
 
     Plan(Surveyor args) throws IOException {
         disk = args.disk;
@@ -113,6 +119,13 @@ final class Plan {
                 positive(args.generateJobs == null ? manifest.generateJobs : args.generateJobs);
         compilers = positive(args.compileJobs == null ? manifest.compileJobs : args.compileJobs);
         positive(manifest.timeoutSeconds);
+        maxYamlCodePoints =
+                args.maxYamlCodePoints == null ? manifest.maxYamlCodePoints : args.maxYamlCodePoints;
+        if (maxYamlCodePoints < 1)
+            throw new IllegalArgumentException("maxYamlCodePoints must be positive");
+        var loader = new LoaderOptions();
+        loader.setCodePointLimit(maxYamlCodePoints);
+        inputYaml = yaml(loader);
         byte[] bytes =
                 args.catalog == null ? resource("catalog.yaml") : Files.readAllBytes(args.catalog);
         catalogHash = hash(bytes);
@@ -166,6 +179,8 @@ final class Plan {
                                 repo.toString(),
                                 "--maven",
                                 maven,
+                                "--max-yaml-code-points",
+                                Integer.toString(maxYamlCodePoints),
                                 manifest.container ? "--container" : "--no-container"));
         if (manifestPath != null) args.addAll(List.of("--manifest", manifestPath.toString()));
         if (catalogPath != null) args.addAll(List.of("--catalog", catalogPath.toString()));
