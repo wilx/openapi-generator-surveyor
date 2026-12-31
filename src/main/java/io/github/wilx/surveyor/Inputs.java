@@ -3,6 +3,7 @@ package io.github.wilx.surveyor;
 import static io.github.wilx.surveyor.FilesEx.*;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import java.io.*;
@@ -24,11 +25,13 @@ final class Inputs {
         return path.getFileSystem().getPathMatcher("glob:" + expanded).matches(path);
     }
 
-    static Selection discover(Path root, List<String> include, DiskSpace disk) throws IOException {
+    static Selection discover(Plan plan) throws IOException {
+        Path root = plan.root;
+        DiskSpace disk = plan.disk;
         if (!Files.isDirectory(root)) throw new IOException("Missing input root " + root);
         Set<String> files = new TreeSet<>();
         Map<String, String> skipped = new TreeMap<>();
-        for (String pattern : include) {
+        for (String pattern : plan.manifest.include) {
             disk.poll();
             if (Path.of(pattern).isAbsolute())
                 pattern = root.relativize(Path.of(pattern)).toString();
@@ -57,7 +60,7 @@ final class Inputs {
                     // Explicit patterns identify entry points, including malformed ones.
                     if (directory) {
                         try {
-                            var doc = YAML.readTree(Files.readAllBytes(path));
+                            var doc = plan.inputYaml.readTree(Files.readAllBytes(path));
                             if (doc == null || (!doc.has("swagger") && !doc.has("openapi"))) {
                                 skipped.put(key, "No top-level openapi or swagger field");
                                 continue;
@@ -150,11 +153,13 @@ final class Inputs {
 
     private final Path root, stage;
     private final Cache cache;
+    private final ObjectMapper inputYaml;
     private final Map<String, String> contents = new TreeMap<>(), remotes = new TreeMap<>();
     private final Map<URI, Path> seen = new HashMap<>();
 
-    Inputs(Path root, Path stage, Cache cache) throws IOException {
-        this.root = root.toRealPath();
+    Inputs(Plan plan, Path stage, Cache cache) throws IOException {
+        this.root = plan.root.toRealPath();
+        this.inputYaml = plan.inputYaml;
         this.stage = stage;
         this.cache = cache;
     }
@@ -188,7 +193,7 @@ final class Inputs {
         Files.createDirectories(target.getParent());
         JsonNode node;
         try {
-            node = YAML.readTree(bytes);
+            node = inputYaml.readTree(bytes);
         } catch (IOException e) {
             // Let the generator diagnose malformed entry documents, without treating them as
             // successful parses.

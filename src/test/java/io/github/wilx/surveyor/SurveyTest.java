@@ -5,6 +5,8 @@ import static io.github.wilx.surveyor.Results.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.fasterxml.jackson.databind.node.ObjectNode;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -111,8 +113,10 @@ class SurveyTest {
                         "validation.yaml",
                         "z.yaml");
         for (String file : files) Files.writeString(opts.root.resolve(file), "openapi: 3.0.3");
-        var selection = Inputs.discover(opts.root, files, opts.disk);
-        var fixture = new Fixture(new Plan(opts));
+        opts.inputs = files;
+        var plan = new Plan(opts);
+        var selection = Inputs.discover(plan);
+        var fixture = new Fixture(plan);
         var out = temp.resolve("release");
         var survey = new Survey(fixture, out);
         assertTrue(survey.run(selection, false));
@@ -177,9 +181,11 @@ class SurveyTest {
         opts.root = temp;
         var files = List.of("first.yaml", "second.yaml", "third.yaml");
         for (String file : files) Files.writeString(temp.resolve(file), "openapi: 3.0.3");
-        var selection = Inputs.discover(temp, files, disk);
+        opts.inputs = files;
+        var plan = new Plan(opts);
+        var selection = Inputs.discover(plan);
         var fixture =
-                new Fixture(new Plan(opts)) {
+                new Fixture(plan) {
                     @Override
                     Exit generate(
                             Path job,
@@ -214,6 +220,49 @@ class SurveyTest {
         assertTrue(new Survey(resumed, out).run(selection, true));
         assertEquals(unfinished, new TreeSet<>(resumed.calls));
         assertEquals(files.size(), load(out, fresh.disk).size());
+    }
+
+    @Test
+    void yamlLimitIsPartOfRunAndCaseIdentity() throws Exception {
+        var opts = new Surveyor();
+        opts.root = temp;
+        opts.inputs = List.of("oom.yaml");
+        Files.writeString(temp.resolve("oom.yaml"), "openapi: 3.0.3");
+        var plan = new Plan(opts);
+        var selection = Inputs.discover(plan);
+        var base = temp.resolve("base");
+        new Survey(new Fixture(plan), base).run(selection, false);
+        var meta = base.resolve("run.json");
+        var saved = JSON.readValue(Files.readAllBytes(meta), Run.class);
+        assertEquals(33_554_432, saved.maxYamlCodePoints());
+        var original = load(base, opts.disk).values().iterator().next();
+
+        opts.maxYamlCodePoints = 4_000_000;
+        var changed = new Fixture(new Plan(opts));
+        var existing = new Survey(changed, base);
+        assertThrows(IOException.class, () -> existing.run(selection, true));
+        assertThrows(IOException.class, () -> existing.rerun(original.id(), "default"));
+        assertTrue(changed.calls.isEmpty());
+
+        var next = temp.resolve("next");
+        new Survey(changed, next).run(selection, false);
+        assertEquals(
+                4_000_000,
+                JSON.readTree(Files.readAllBytes(next.resolve("run.json")))
+                        .get("maxYamlCodePoints")
+                        .asInt());
+        var diff = temp.resolve("diff.json");
+        compare(base, next, diff, opts.disk);
+        assertEquals(
+                "inputs or environment changed",
+                JSON.readTree(Files.readAllBytes(diff)).at("/cases/0/change").asText());
+
+        // Older run files remain readable, with an unknown parser limit.
+        ObjectNode legacy = JSON.valueToTree(saved);
+        legacy.remove("maxYamlCodePoints");
+        save(meta, legacy);
+        compare(base, next, diff, opts.disk);
+        assertFalse(JSON.readTree(Files.readAllBytes(diff)).get("sameToolsAndRunner").asBoolean());
     }
 
     @Test

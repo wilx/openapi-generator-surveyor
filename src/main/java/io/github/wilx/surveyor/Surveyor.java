@@ -83,6 +83,14 @@ public final class Surveyor implements Callable<Integer> {
     @Option(names = "--compile-jobs", description = "Concurrent compiler jobs.")
     Integer compileJobs;
 
+    @Option(
+            names = "--max-yaml-code-points",
+            description =
+                    "Maximum code points per YAML input document (default "
+                            + DEFAULT_MAX_YAML_CODE_POINTS
+                            + ").")
+    Integer maxYamlCodePoints;
+
     @Option(names = "--resume", description = "Reuse completed cases with identical fingerprints.")
     boolean resume;
 
@@ -145,7 +153,7 @@ public final class Surveyor implements Callable<Integer> {
         disk.check();
         Inputs.Selection selection = null;
         if (command == Action.run || (prepare && !plan.manifest.allowHosts.isEmpty())) {
-            selection = Inputs.discover(plan.root, plan.manifest.include, disk);
+            selection = Inputs.discover(plan);
             if (selection.files().isEmpty())
                 throw new IOException("No inputs selected: " + selection.skipped());
             if (!selection.skipped().isEmpty())
@@ -177,7 +185,7 @@ public final class Surveyor implements Callable<Integer> {
             plan.disk.poll();
             Path tmp = Files.createTempDirectory("surveyor-schema");
             try {
-                new Inputs(plan.root, tmp, cache).stage(file);
+                new Inputs(plan, tmp, cache).stage(file);
             } catch (IOException | IllegalArgumentException e) {
                 System.err.println("Unresolved input " + file + ": " + e.getMessage());
             } finally {

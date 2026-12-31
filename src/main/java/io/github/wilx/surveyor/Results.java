@@ -88,6 +88,7 @@ final class Results {
             String tools,
             String environment,
             String heap,
+            Integer maxYamlCodePoints,
             int generators,
             int compilers,
             Map<String, String> profiles,
@@ -367,6 +368,7 @@ final class Results {
         boolean sameTools =
                 base.schema == current.schema
                         && base.heap.equals(current.heap)
+                        && Objects.equals(base.maxYamlCodePoints, current.maxYamlCodePoints)
                         && base.tools.equals(current.tools)
                         && base.environment.equals(current.environment)
                         && base.build.runner().equals(current.build.runner());

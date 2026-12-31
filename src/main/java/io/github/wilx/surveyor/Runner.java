@@ -12,17 +12,22 @@ import java.util.stream.Collectors;
 class Runner {
     record Exit(int code, long millis, boolean timeout) {}
 
+    static final String GENERATOR_HEAP = "-Xmx16g";
+
     final Plan plan;
     final Build build;
     final Path repository;
     final Path jar;
     final boolean docker;
     private final boolean preparing;
+    private final List<String> generatorJvmOptions;
 
     Runner(Plan plan, Build build, boolean preparing) {
         this.plan = plan;
         this.build = build;
         this.preparing = preparing;
+        generatorJvmOptions =
+                List.of(GENERATOR_HEAP, "-DmaxYamlCodePoints=" + plan.maxYamlCodePoints);
         docker = plan.manifest.container && !preparing;
         repository =
                 build.repository() == null
@@ -150,7 +155,6 @@ class Runner {
                     new ArrayList<>(
                             List.of(
                                     "java",
-                                    "-Xmx16g",
                                     "-jar",
                                     cliJar(),
                                     "generate",
@@ -192,7 +196,7 @@ class Runner {
 
     String inspect(Path job, String... args) throws Exception {
         var log = job.resolve("inspect.log");
-        var cmd = new ArrayList<>(List.of("java", "-Xmx16g", "-jar", cliJar()));
+        var cmd = new ArrayList<>(List.of("java", "-jar", cliJar()));
         cmd.addAll(List.of(args));
         var exit = execute(job, cmd, true, false, log, 90);
         if (exit.code != 0)
@@ -210,17 +214,17 @@ class Runner {
                 .collect(Collectors.joining("\n"));
     }
 
-    Exit execute(
+    ProcessBuilder processBuilder(
             Path job,
             List<String> command,
             boolean generator,
             boolean compile,
             Path log,
-            int timeout)
-            throws IOException, InterruptedException {
+            String containerName)
+            throws IOException {
         var cmd = new ArrayList<String>();
         boolean maven = command.get(0).equals("mvn");
-        String containerName = "surveyor-" + UUID.randomUUID();
+        String mavenOpts = maven && generator ? String.join(" ", generatorJvmOptions) : "";
         Path cwd = compile ? job.resolve("generated") : job;
         if (compile
                 && (Files.isSymbolicLink(cwd) || !cwd.toRealPath().startsWith(job.toRealPath())))
@@ -255,7 +259,7 @@ class Runner {
                             "MAVEN_CONFIG=/tmp/maven",
                             "-e",
                             "MAVEN_OPTS=-Duser.home=/tmp -Djansi.tmpdir=/run/jansi"
-                                    + (generator ? " -Xmx16g" : ""),
+                                    + (mavenOpts.isEmpty() ? "" : " " + mavenOpts),
                             "-v",
                             repository + ":/m2:ro",
                             "-w",
@@ -288,6 +292,8 @@ class Runner {
                             "-Dmaven.repo.local=" + (docker ? "/m2" : repository)));
             if (!preparing) cmd.add("-o");
             else cmd.add("-nsu");
+        } else if (generator) {
+            cmd.addAll(generatorJvmOptions);
         }
         cmd.addAll(command.subList(1, command.size()));
         var pb =
@@ -303,7 +309,20 @@ class Runner {
                         "MAVEN_ARGS",
                         "MAVEN_OPTS",
                         "MAVEN_PROJECTBASEDIR")) pb.environment().remove(key);
-        if (!docker && maven && generator) pb.environment().put("MAVEN_OPTS", "-Xmx16g");
+        if (!docker && !mavenOpts.isEmpty()) pb.environment().put("MAVEN_OPTS", mavenOpts);
+        return pb;
+    }
+
+    Exit execute(
+            Path job,
+            List<String> command,
+            boolean generator,
+            boolean compile,
+            Path log,
+            int timeout)
+            throws IOException, InterruptedException {
+        String containerName = "surveyor-" + UUID.randomUUID();
+        var pb = processBuilder(job, command, generator, compile, log, containerName);
         plan.disk.check();
         long start = System.nanoTime();
         Process process = pb.start();

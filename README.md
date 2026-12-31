@@ -37,6 +37,8 @@ surveyor run --root /path/to/apis '**/openapi.yaml' '**/swagger.yaml' --out resu
 
 A directory scan finds documents with a top-level `openapi` or `swagger` field. Explicit paths and patterns also select malformed inputs. Related schemas remain available to each entry point. Keep the root large enough to include shared files. See [configuration](docs/configuration.md) for per-file settings, remote schema caching and local builds.
 
+Surveyor and both generator runners default to **33,554,432 Unicode code points** per YAML document. For larger inputs, set [`maxYamlCodePoints`](docs/configuration.md#yaml-document-size) in the manifest or pass `--max-yaml-code-points`.
+
 For third-party definitions, use the [container instructions](docs/pilot.md). Review inputs first, as recommended by [OpenAPI Generator](https://github.com/OpenAPITools/openapi-generator#readme). Local execution runs generated Maven projects with your user permissions. Containers limit the files and tools available to a job. They do not make arbitrary inputs safe.
 
 ## Compare two builds
@@ -77,7 +79,7 @@ Each build has its own directory.
 
 | File | Contents |
 | --- | --- |
-| `run.json` | Build coordinates and hashes, tool versions, heap, worker limits, catalog checks and available options |
+| `run.json` | Build coordinates and hashes, tool versions, heap, YAML code point limit, worker limits, catalog checks and available options |
 | `inventory.json` | Selected inputs and skipped files |
 | `cases/<id>.json` | Input and reference checksums, effective settings, outcomes, timings and diagnostics for each attempt |
 | `summary.json`, `summary.md` | Primary counts, retry counts and failure reproduction commands |
